@@ -1,0 +1,59 @@
+IMÁGENES REQUERIDAS PARA EL SITIO WEB MULTIMEDIOS COLONIA AVELLANEDA
+
+📋 LISTA DE IMÁGENES NECESARIAS:
+
+🎯 **LOGO PRINCIPAL (OBLIGATORIO):**
+- Archivo: logo-multimedios.png
+- Ubicación: images/logo-multimedios.png
+- Descripción: Logo oficial de MULTIMEDIOS con el símbolo abstracto de las "M"s entrelazadas
+- Especificaciones:
+  * Formato: PNG con fondo transparente
+  * Tamaño: 120x120 píxeles mínimo (240x240 para mejor calidad)
+  * Resolución: 72 DPI para web
+  * Colores: Púrpura oscuro, rojo, naranja (mantener colores originales)
+  * Efecto: 3D con bandas entrelazadas
+
+📰 **IMÁGENES DE NOTICIAS (9 imágenes):**
+- Archivos: news-1.jpg, news-2.jpg, news-3.jpg, news-4.jpg, news-5.jpg, news-6.jpg, news-7.jpg, news-8.jpg, news-9.jpg
+- Ubicación: images/news-1.jpg, images/news-2.jpg, etc.
+- Descripción: Imágenes representativas para cada noticia del grid
+- Especificaciones:
+  * Formato: JPG o PNG
+  * Tamaño: 400x300 píxeles mínimo
+  * Resolución: 72 DPI para web
+  * Aspecto: 4:3 horizontal
+  * Calidad: Buena calidad pero optimizada para web
+
+🖼️ **IMÁGENES DEL SLIDER (5 imágenes):**
+- Archivos: slider-1.jpg, slider-2.jpg, slider-3.jpg, slider-4.jpg, slider-5.jpg
+- Ubicación: images/slider-1.jpg, images/slider-2.jpg, etc.
+- Descripción: Imágenes destacadas para el carrusel principal
+- Especificaciones:
+  * Formato: JPG o PNG
+  * Tamaño: 1200x600 píxeles mínimo
+  * Resolución: 72 DPI para web
+  * Aspecto: 2:1 horizontal
+  * Calidad: Alta calidad para impacto visual
+
+📱 **IMÁGENES RESPONSIVE:**
+- Archivos: news-1-mobile.jpg, slider-1-mobile.jpg, etc.
+- Descripción: Versiones optimizadas para dispositivos móviles
+- Especificaciones:
+  * Formato: JPG o PNG
+  * Tamaño: 300x225 píxeles para noticias, 600x300 para slider
+  * Resolución: 72 DPI para web
+  * Optimización: Comprimidas para carga rápida
+
+⚠️ **IMPORTANTE:**
+1. El logo es OBLIGATORIO para que funcione el banner
+2. Las imágenes de noticias pueden ser placeholders temporales
+3. Las imágenes del slider deben ser de alta calidad
+4. Todas las imágenes deben tener nombres descriptivos
+5. Optimizar el tamaño de archivo para mejor rendimiento
+
+🔄 **PASOS PARA IMPLEMENTAR:**
+1. Reemplazar logo-multimedios.png con tu logo real
+2. Agregar imágenes de noticias (news-1.jpg a news-9.jpg)
+3. Agregar imágenes del slider (slider-1.jpg a slider-5.jpg)
+4. Verificar que todas las imágenes se muestren correctamente
+5. Optimizar imágenes si es necesario para mejor rendimiento 

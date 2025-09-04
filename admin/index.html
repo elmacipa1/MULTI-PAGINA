@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Administración - Multimedios</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="admin-container">
+        <header class="admin-header">
+            <h1><i class="fas fa-newspaper"></i> Panel de Administración</h1>
+            <p>Gestiona las noticias de Multimedios Colonia Avellaneda</p>
+        </header>
+
+        <main class="admin-main">
+            <!-- Estado del servicio de API -->
+            <section class="api-status-section">
+                <h2><i class="fas fa-globe"></i> Estado del Servicio de API</h2>
+                <div class="api-status-content">
+                    <div class="api-info">
+                        <p><strong>Estado:</strong> <span id="apiStatus">Verificando...</span></p>
+                        <p><strong>Última actualización:</strong> <span id="lastUpdate">Nunca</span></p>
+                        <p><strong>Próxima actualización:</strong> <span id="nextUpdate">No programada</span></p>
+                    </div>
+                    <div class="api-actions">
+                        <button class="btn-primary" onclick="manualUpdate()">
+                            <i class="fas fa-sync-alt"></i> Actualizar Ahora
+                        </button>
+                        <button class="btn-secondary" onclick="configureAPIKeys()">
+                            <i class="fas fa-cog"></i> Configurar API Keys
+                        </button>
+                        <button class="btn-secondary" onclick="showServiceStatus()">
+                            <i class="fas fa-info-circle"></i> Ver Estado
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Formulario para agregar noticias -->
+            <section class="add-news-section">
+                <h2><i class="fas fa-plus-circle"></i> Agregar Nueva Noticia</h2>
+                <form id="newsForm" class="news-form">
+                    <div class="form-group">
+                        <label for="title">Título de la Noticia *</label>
+                        <input type="text" id="title" name="title" required placeholder="Ingresa el título de la noticia">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="category">Categoría</label>
+                        <select id="category" name="category">
+                            <option value="locales">Locales</option>
+                            <option value="deportes">Deportes</option>
+                            <option value="cultura">Cultura</option>
+                            <option value="politica">Política</option>
+                            <option value="economia">Economía</option>
+                            <option value="tecnologia">Tecnología</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="summary">Resumen *</label>
+                        <textarea id="summary" name="summary" required placeholder="Resumen corto de la noticia (máximo 200 caracteres)" maxlength="200"></textarea>
+                        <span class="char-count">0/200</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="content">Contenido Completo</label>
+                        <textarea id="content" name="content" placeholder="Contenido completo de la noticia (opcional)"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="imageUrl">URL de la Imagen</label>
+                        <input type="url" id="imageUrl" name="imageUrl" placeholder="https://ejemplo.com/imagen.jpg">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="publishDate">Fecha de Publicación</label>
+                        <input type="datetime-local" id="publishDate" name="publishDate">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="featured">Noticia Destacada</label>
+                        <input type="checkbox" id="featured" name="featured">
+                        <span class="checkbox-label">Marcar como noticia destacada</span>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary">
+                            <i class="fas fa-save"></i> Publicar Noticia
+                        </button>
+                        <button type="button" class="btn-secondary" onclick="clearForm()">
+                            <i class="fas fa-eraser"></i> Limpiar Formulario
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Lista de noticias existentes -->
+            <section class="news-list-section">
+                <h2><i class="fas fa-list"></i> Noticias Existentes</h2>
+                <div class="news-filters">
+                    <input type="text" id="searchNews" placeholder="Buscar noticias..." class="search-input">
+                    <select id="filterCategory" class="filter-select">
+                        <option value="">Todas las categorías</option>
+                        <option value="locales">Locales</option>
+                        <option value="deportes">Deportes</option>
+                        <option value="cultura">Cultura</option>
+                        <option value="politica">Política</option>
+                        <option value="economia">Economía</option>
+                        <option value="tecnologia">Tecnología</option>
+                    </select>
+                    <button class="btn-secondary" onclick="exportNews()">
+                        <i class="fas fa-download"></i> Exportar
+                    </button>
+                    <button class="btn-secondary" onclick="importNews()">
+                        <i class="fas fa-upload"></i> Importar
+                    </button>
+                </div>
+                <div id="newsList" class="news-list">
+                    <!-- Las noticias se cargarán aquí dinámicamente -->
+                </div>
+            </section>
+        </main>
+
+        <footer class="admin-footer">
+            <p>&copy; 2024 Multimedios Colonia Avellaneda - Panel de Administración</p>
+        </footer>
+    </div>
+
+    <script src="database.js"></script>
+    <script src="news-api.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html> 

@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multimedios Colonia Avellaneda - Noticias y Radio en Vivo</title>
+    <meta name="description" content="Multimedios Colonia Avellaneda - Noticias locales, provinciales, deportes, cultura y radio en vivo. Información actualizada de Entre Ríos.">
+    <meta name="keywords" content="Colonia Avellaneda, Entre Ríos, noticias, radio, multimedios, deportes, cultura">
+    <meta property="og:title" content="Multimedios Colonia Avellaneda">
+    <meta property="og:description" content="Noticias locales, provinciales y radio en vivo de Colonia Avellaneda">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://multimediosca.com.ar">
+    
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- 🔝 Header / Encabezado -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="banner-logo-compact">
+                        <div class="logo-image-large">
+                            <img src="images/logo-multimedios.png" alt="Multimedios Colonia Avellaneda" class="logo-img-large">
+                        </div>
+                        <div class="banner-text-compact">
+                            <p>MÁS DE 25 AÑOS DE TRAYECTORIA NOS AVALAN</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="weather-widget-compact">
+                    <div class="weather-icon-compact">
+                        <i class="fas fa-sun"></i>
+                    </div>
+                    <div class="weather-info-compact">
+                        <div class="temperature-compact">17°C</div>
+                        <div class="feels-like-compact">Sensación: 19°C</div>
+                        <div class="weather-status-compact">SOLEADO</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 🎙️ Sección Radio en Vivo -->
+    <section class="radio-section">
+        <div class="container">
+            <!-- Indicador de estado del sistema -->
+            <div id="status-indicator" style="padding: 10px; margin: 10px 0; border-radius: 5px; background: #e3f2fd; color: #1976d2; font-weight: bold; text-align: center;">
+                🔄 Cargando sistema de noticias...
+            </div>
+            
+            <!-- Enlace al panel admin y controles de debug -->
+            <div style="text-align: center; margin: 10px 0;">
+                <a href="admin.html" style="background: #2c3e50; color: white; padding: 8px 16px; text-decoration: none; border-radius: 5px; font-size: 14px; font-weight: bold; margin-right: 10px;">
+                    🎛️ Panel de Administración
+                </a>
+                <button onclick="cargarNoticiasDesdeAdmin()" style="background: #27ae60; color: white; padding: 8px 16px; border: none; border-radius: 5px; font-size: 14px; font-weight: bold; cursor: pointer;">
+                    🔄 Recargar Noticias
+                </button>
+                <button onclick="console.log('Debug - allNews:', allNews, 'featuredNews:', featuredNews)" style="background: #f39c12; color: white; padding: 8px 16px; border: none; border-radius: 5px; font-size: 14px; font-weight: bold; cursor: pointer; margin-left: 10px;">
+                    🐛 Debug
+                </button>
+            </div>
+            
+            <div class="radio-container">
+                <div class="radio-info">
+                    <h2><i class="fas fa-broadcast-tower"></i> Radio en Vivo</h2>
+                    <p>Escucha nuestra programación en tiempo real</p>
+                </div>
+                <div class="radio-player">
+                    <div class="radio-status">
+                        <div class="status-indicator live"></div>
+                        <span class="status-text">EN VIVO</span>
+                    </div>
+                    <div class="radio-controls">
+                        <button class="play-btn" id="playBtn">
+                            <i class="fas fa-play"></i>
+                        </button>
+                        <div class="volume-control">
+                            <i class="fas fa-volume-up"></i>
+                            <input type="range" min="0" max="100" value="50" id="volumeSlider">
+                        </div>
+                    </div>
+                    <div class="radio-info-details">
+                        <div class="current-show">Programa actual:</div>
+                        <div class="show-name">Noticias del Día</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 🔍 Barra de Búsqueda - Debajo del título Radio en Vivo -->
+            <div class="search-container-compact">
+                <div class="search-box-compact">
+                    <input type="text" placeholder="Buscar noticias..." id="searchInput">
+                    <button type="button" id="searchBtn">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 📰 Noticias Destacadas (Slider/Carrusel) -->
+    <section class="featured-news-section">
+        <div class="container">
+            <div class="news-slider">
+                <div class="slider-container">
+                    <!-- Las noticias destacadas se cargarán automáticamente aquí -->
+                    <div class="slide active">
+                        <p style="text-align: center; padding: 50px; color: #666;">Cargando noticias destacadas...</p>
+                    </div>
+                </div>
+                
+                <!-- Controles del slider -->
+                <div class="slider-controls">
+                    <button class="slider-btn prev" id="prevBtn">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <div class="slider-dots">
+                        <span class="dot active" data-slide="1"></span>
+                        <span class="dot" data-slide="2"></span>
+                        <span class="dot" data-slide="3"></span>
+                    </div>
+                    <button class="slider-btn next" id="nextBtn">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 📄 3 Bloques Publicitarios (horizontal) - AHORA ENTRE SLIDER Y NOTICIAS -->
+    <section class="ad-section">
+        <div class="container">
+            <div class="ad-blocks">
+                <div class="ad-block">
+                    <h3>Espacio Publicitario 1</h3>
+                    <div class="ad-content">
+                        <div class="ad-placeholder">
+                            <i class="fas fa-ad"></i>
+                            <span>Banner Publicitario 1</span>
+                            <p>ESPACIO PARA SUBIR IMAGEN DE PUBLICIDAD E INSERTAR LINK PARA QUE REDIRECCIONES A PAGINA DEL NEGOCIO O REDES</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="ad-block">
+                    <h3>Espacio Publicitario 2</h3>
+                    <div class="ad-content">
+                        <div class="ad-placeholder">
+                            <i class="fas fa-ad"></i>
+                            <span>Banner Publicitario 2</span>
+                            <p>ESPACIO PARA SUBIR IMAGEN DE PUBLICIDAD E INSERTAR LINK PARA QUE REDIRECCIONES A PAGINA DEL NEGOCIO O REDES</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="ad-block">
+                    <h3>Espacio Publicitario 3</h3>
+                    <div class="ad-content">
+                        <div class="ad-placeholder">
+                            <i class="fas fa-ad"></i>
+                            <span>Banner Publicitario 3</span>
+                            <p>ESPACIO PARA SUBIR IMAGEN DE PUBLICIDAD E INSERTAR LINK PARA QUE REDIRECCIONES A PAGINA DEL NEGOCIO O REDES</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 📑 Listado de Noticias Generales (Grid) -->
+    <section class="news-section">
+        <div class="container">
+            <div class="news-grid">
+                <!-- Las noticias generales se cargarán automáticamente aquí -->
+                <p style="text-align: center; padding: 50px; color: #666;">Cargando noticias generales...</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 🔚 Footer / Pie de página -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Multimedios Colonia Avellaneda</h4>
+                    <p>Información confiable y actualizada de la región</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Contacto</h4>
+                    <p><i class="fas fa-envelope"></i> info@multimediosca.com.ar</p>
+                    <p><i class="fas fa-phone"></i> +54 343 123-4567</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Colonia Avellaneda, Entre Ríos</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Síguenos</h4>
+                    <div class="social-links">
+                        <a href="#" title="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" title="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Publicidad secundaria en footer -->
+            <div class="footer-ads">
+                <div class="footer-ad">
+                    <h5>Publicidad Secundaria 1</h5>
+                    <div class="ad-placeholder small">
+                        <i class="fas fa-ad"></i>
+                        <span>Banner Pequeño</span>
+                    </div>
+                </div>
+                <div class="footer-ad">
+                    <h5>Publicidad Secundaria 2</h5>
+                    <div class="ad-placeholder small">
+                        <i class="fas fa-ad"></i>
+                        <span>Banner Pequeño</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 Multimedios Colonia Avellaneda. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Radio Player Persistent -->
+    <div class="radio-player-persistent" id="radioPlayerPersistent">
+        <div class="player-content">
+            <div class="player-info">
+                <span class="status-indicator live"></span>
+                <span class="station-name">Multimedios Radio</span>
+                <span class="current-song">Noticias del Mediodía</span>
+            </div>
+            <div class="player-controls">
+                <button class="play-btn" id="persistentPlayBtn">
+                    <i class="fas fa-play"></i>
+                </button>
+                <div class="volume-control">
+                    <i class="fas fa-volume-up"></i>
+                    <input type="range" id="persistentVolumeSlider" min="0" max="100" value="80">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/radio-player.js"></script>
+    <script src="js/database.js"></script>
+    <script src="js/noticias-admin.js"></script>
+</body>
+</html> 
